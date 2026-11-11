@@ -1,0 +1,16 @@
+GET http://localhost:8080/api/residents
+Accept: application/json
+
+###
+POST http://localhost:8080/api/residents
+Content-Type: application/json
+
+{
+  "firstName": "Jan",
+  "lastName": "Kowalski",
+  "pesel": "12345678901"
+}
+
+###
+GET http://localhost:8080/api/residents/1
+Accept: application/json

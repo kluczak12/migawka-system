@@ -1,8 +1,9 @@
-Uruchomienie testów backendu: Wykonuje testy jednostkowe i integracyjne projektu Java za pomocą Mavena.
+-----Uruchomienie testów backendu: Wykonuje testy jednostkowe i integracyjne projektu Java za pomocą Mavena.
 .\backend\mvnw.cmd -f .\backend\pom.xml test
 
-Uruchomienie całej aplikacji Spring Boot
+-----Uruchomienie całej aplikacji Spring Boot
 .\backend\mvnw.cmd spring-boot:run
 
-Test backendu
-.\backend\mvnw.cmd test
+-----Test backendu
+cd .\backend\
+.\mvnw.cmd test
