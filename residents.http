@@ -1,7 +1,9 @@
+### Pobierz wszystkich mieszkańców
 GET http://localhost:8080/api/residents
 Accept: application/json
 
-###
+
+### Stwórz mieszkańca 1
 POST http://localhost:8080/api/residents
 Content-Type: application/json
 
@@ -11,6 +13,36 @@ Content-Type: application/json
   "pesel": "12345678901"
 }
 
-###
+
+### Pobierz mieszkańca 1
+GET http://localhost:8080/api/residents/1
+Accept: application/json
+
+
+### Stwórz błędnego mieszkańca
+POST http://localhost:8080/api/residents
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "Kowalski",
+  "pesel": "123"
+}
+
+
+### Pobierz nieistniejącego mieszkańca
+GET http://localhost:8080/api/residents/99999
+
+
+### Zarchiwizuj mieszkańca
+DELETE http://localhost:8080/api/residents/1
+
+
+### Pobierz listę aktywnych mieszkańców
+GET http://localhost:8080/api/residents
+Accept: application/json
+
+
+### Spróbuj pobrać zarchiwizowanego mieszkańca
 GET http://localhost:8080/api/residents/1
 Accept: application/json

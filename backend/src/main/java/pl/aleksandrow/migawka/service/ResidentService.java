@@ -1,6 +1,8 @@
 package pl.aleksandrow.migawka.service;
 
 import org.springframework.stereotype.Service;
+import pl.aleksandrow.migawka.dto.ResidentResponse;
+import pl.aleksandrow.migawka.exception.ResourceNotFoundException;
 import pl.aleksandrow.migawka.model.Resident;
 import pl.aleksandrow.migawka.repository.ResidentRepository;
 
@@ -15,15 +17,21 @@ public class ResidentService {
     }
 
     public List<Resident> getAllResidents() {
-        return residentRepository.findAll();
+        return residentRepository.findAllByArchivedFalse();
     }
 
     public Resident getResidentById(Integer id) {
         return residentRepository.findById(id) .orElseThrow(() ->
-                new RuntimeException("Nie znaleziono mieszkańca o ID: " + id));
+                new ResourceNotFoundException("Nie znaleziono mieszkańca o ID: " + id));
     }
 
     public Resident createResident(Resident resident) {
+        return residentRepository.save(resident);
+    }
+
+    public Resident archivedResident(Integer id) {
+        Resident resident = getResidentById(id);
+        resident.setArchived(true);
         return residentRepository.save(resident);
     }
 }
