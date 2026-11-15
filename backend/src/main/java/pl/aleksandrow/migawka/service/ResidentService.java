@@ -26,6 +26,9 @@ public class ResidentService {
     }
 
     public Resident createResident(Resident resident) {
+        if (resident.getPesel() != null && residentRepository.existsByPesel(resident.getPesel())) {
+            throw new IllegalArgumentException("Mieszkaniec z podanym numerem PESEL już istnieje");
+        }
         return residentRepository.save(resident);
     }
 

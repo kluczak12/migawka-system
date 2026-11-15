@@ -1,21 +1,21 @@
-### Pobierz wszystkich mieszkańców
+### Pobierz listę aktywnych mieszkańców
 GET http://localhost:8080/api/residents
 Accept: application/json
 
 
-### Stwórz mieszkańca 1
+### Stwórz mieszkańca
 POST http://localhost:8080/api/residents
 Content-Type: application/json
 
 {
-  "firstName": "Jan",
+  "firstName": "Janina",
   "lastName": "Kowalski",
-  "pesel": "12345678901"
+  "pesel": "12345678904"
 }
 
 
-### Pobierz mieszkańca 1
-GET http://localhost:8080/api/residents/1
+### Pobierz mieszkańca
+GET http://localhost:8080/api/residents/4
 Accept: application/json
 
 
@@ -35,7 +35,7 @@ GET http://localhost:8080/api/residents/99999
 
 
 ### Zarchiwizuj mieszkańca
-DELETE http://localhost:8080/api/residents/1
+DELETE http://localhost:8080/api/residents/4
 
 
 ### Pobierz listę aktywnych mieszkańców

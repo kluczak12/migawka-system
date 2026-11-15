@@ -42,7 +42,7 @@ public class ResidentController {
         );
     }
 
-//    @Valid informuje, że przed wykonaniem metody powinny zostać sprawdzone ograniczenia/wytyczne z ResidentRequest
+//    @Valid uruchamia walidację DTO z ResidentRequest
     @PostMapping
     public ResidentResponse createResident(@Valid @RequestBody ResidentRequest request) {
         Resident resident = new Resident(
