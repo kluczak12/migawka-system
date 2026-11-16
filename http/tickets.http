@@ -1,0 +1,45 @@
+### Stwórz bilet
+POST http://localhost:8080/api/tickets
+Content-Type: application/json
+
+{
+  "name": "Bilet miesięczny",
+  "operatorId": 1,
+  "zone": "Strefa 1",
+  "lineName": "Linia 3",
+  "durationDays": 30
+}
+
+
+### Pobierz wszystkie bilety
+GET http://localhost:8080/api/tickets
+
+
+### Pobierz bilet 1
+GET http://localhost:8080/api/tickets/1
+
+
+### Test nieistniejącego przewoźnika
+POST http://localhost:8080/api/tickets
+Content-Type: application/json
+
+{
+  "name": "Bilet testowy",
+  "operatorId": 9999,
+  "zone": "Strefa 1",
+  "lineName": "Linia 3",
+  "durationDays": 30
+}
+
+
+### Stwórz błędny bilet
+POST http://localhost:8080/api/tickets
+Content-Type: application/json
+
+{
+  "name": "",
+  "operatorId": 1,
+  "zone": "Strefa 1",
+  "lineName": "Linia 3",
+  "durationDays": -5
+}
