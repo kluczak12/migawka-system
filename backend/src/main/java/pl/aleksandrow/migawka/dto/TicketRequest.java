@@ -21,6 +21,7 @@ public class TicketRequest {
     @Positive(message = "Czas obowiązywania musi być większy od zera")
     private Integer durationDays;
 
+
     public TicketRequest() {
     }
 

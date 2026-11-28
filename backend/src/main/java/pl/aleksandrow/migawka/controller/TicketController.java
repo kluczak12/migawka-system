@@ -32,11 +32,15 @@ public class TicketController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public TicketResponse createTicket(@Valid @RequestBody TicketRequest request) {
+        String zone = request.getZone() == null || request.getZone().isBlank() ? null : request.getZone();
+        String lineName = request.getLineName() == null || request.getLineName().isBlank()
+                ? null : request.getLineName();
+
         Ticket ticket = new Ticket(
                 request.getName(),
                 null,
-                request.getZone(),
-                request.getLineName(),
+                zone,
+                lineName,
                 request.getDurationDays()
         );
 

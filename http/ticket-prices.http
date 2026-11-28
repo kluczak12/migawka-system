@@ -1,0 +1,42 @@
+### Stwórz cenę
+POST http://localhost:8080/api/ticket-prices
+Content-Type: application/json
+
+{
+  "ticketId": 1,
+  "price": 80.00,
+  "validFrom": "2026-01-01",
+  "validUntil": "2026-06-30"
+}
+
+
+### Stwórz cenę bez nakładania okresów
+POST http://localhost:8080/api/ticket-prices
+Content-Type: application/json
+
+{
+  "ticketId": 1,
+  "price": 90.00,
+  "validFrom": "2026-07-01",
+  "validUntil": null
+}
+
+
+### Spróbuj stworzyć cenę z nakładającym się okresem
+POST http://localhost:8080/api/ticket-prices
+Content-Type: application/json
+
+{
+  "ticketId": 1,
+  "price": 85.00,
+  "validFrom": "2026-06-01",
+  "validUntil": "2026-08-31"
+}
+
+
+### Pobierz wszystkie ceny
+GET http://localhost:8080/api/ticket-prices
+
+
+### Pobierz cenę
+GET http://localhost:8080/api/ticket-prices/1
