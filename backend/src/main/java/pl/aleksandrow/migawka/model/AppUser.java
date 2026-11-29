@@ -10,13 +10,13 @@ public class AppUser {
     @Column(name = "app_user_id")
     private Integer appUserId;
 
-    @Column(name = "first_name", nullable = false, length = 50)
+    @Column(name = "first_name", nullable = false, length = 70)
     private String firstName;
 
-    @Column(name = "last_name", nullable = false, length = 50)
+    @Column(name = "last_name", nullable = false, length = 70)
     private String lastName;
 
-    @Column(nullable = false, unique = true, length = 50)
+    @Column(nullable = false, unique = true, length = 70)
     private String username;
 
     @Column(name = "password_hash", nullable = false, length = 255)

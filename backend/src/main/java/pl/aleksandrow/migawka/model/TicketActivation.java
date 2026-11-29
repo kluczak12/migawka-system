@@ -12,11 +12,11 @@ public class TicketActivation {
     @Column(name = "ticket_activation_id")
     private Integer ticketActivationId;
 
-    @OneToOne
-    @JoinColumn(name = "application_id", unique = true, nullable = false)
-    private Application application;
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "application_item_id", unique = true, nullable = false)
+    private ApplicationItem applicationItem;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "ticket_price_id", nullable = false)
     private TicketPrice ticketPrice;
 
@@ -34,15 +34,6 @@ public class TicketActivation {
 
 
     public TicketActivation() {
-    }
-
-    public TicketActivation(Application application, TicketPrice ticketPrice, Integer transportCardId, LocalDate activationDate, LocalDate validFrom, LocalDate validUntil) {
-        this.application = application;
-        this.ticketPrice = ticketPrice;
-        this.transportCardId = transportCardId;
-        this.activationDate = activationDate;
-        this.validFrom = validFrom;
-        this.validUntil = validUntil;
     }
 
     public Integer getTicketActivationId() {
@@ -93,11 +84,11 @@ public class TicketActivation {
         this.ticketPrice = ticketPrice;
     }
 
-    public Application getApplication() {
-        return application;
+    public ApplicationItem getApplicationItem() {
+        return applicationItem;
     }
 
-    public void setApplication(Application application) {
-        this.application = application;
+    public void setApplicationItem(ApplicationItem applicationItem) {
+        this.applicationItem = applicationItem;
     }
 }

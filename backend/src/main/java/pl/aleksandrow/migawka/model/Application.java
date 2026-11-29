@@ -3,6 +3,8 @@ package pl.aleksandrow.migawka.model;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "application")
@@ -12,52 +14,50 @@ public class Application {
     @Column(name = "application_id")
     private Integer applicationId;
 
-    @ManyToOne
+//  powiązana encja ładuje się dopiero przy odwołaniu do niej w transakcji, co ogranicza zbędne zapytania przy listach
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "applicant_id", nullable = false)
     private Resident applicant;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "beneficiary_id", nullable = false)
     private Resident beneficiary;
-
-    @ManyToOne
-    @JoinColumn(name = "ticket_id", nullable = false)
-    private Ticket ticket;
-
-    @Column(name = "register_number")
-    private Integer registerNumber;
 
     @Column(name = "received_date", nullable = false)
     private LocalDate receivedDate;
 
-    @Column(name = "calendar_year", nullable = false)
-    private Integer calendarYear;
-
-    @Column(name = "half_year", nullable = false)
-    private Integer halfYear;
-
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
-    private Decision decision;
-
-    @Enumerated(EnumType.STRING)
-    @Column(name = "workflow_status", nullable = false)
-    private WorkflowStatus workflowStatus;
+//  mappedBy="application": relacją zarządza pole "application" po stronie elementu podrzędnego
+//  cascade=ALL: operacje zapisu/usunięcia przechodzą na elementy
+//  orphanRemoval=true: automatyczne usunięcie z bazy rekordów usuniętych z kolekcji
+    @OneToMany(mappedBy = "application", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ApplicationItem> items = new ArrayList<>();
 
 
     public Application() {
     }
 
-    public Application(Resident applicant, Resident beneficiary, Ticket ticket, Integer registerNumber, LocalDate receivedDate) {
+    public Application(Resident applicant, Resident beneficiary, LocalDate receivedDate) {
         this.applicant = applicant;
         this.beneficiary = beneficiary;
-        this.ticket = ticket;
-        this.registerNumber = registerNumber;
         this.receivedDate = receivedDate;
-        this.calendarYear = receivedDate.getYear();
-        this.halfYear = receivedDate.getMonthValue() <= 6 ? 1 : 2;
-        this.decision = Decision.PENDING;
-        this.workflowStatus = WorkflowStatus.SUBMITTED;
+    }
+
+    public void addItem(ApplicationItem item) {
+        items.add(item);
+        item.setApplication(this);
+    }
+
+    public void removeItem(ApplicationItem item) {
+        items.remove(item);
+        item.setApplication(null);
+    }
+
+    public List<ApplicationItem> getItems() {
+        return items;
+    }
+
+    public void setItems(List<ApplicationItem> items) {
+        this.items = items;
     }
 
     public Integer getApplicationId() {
@@ -84,59 +84,11 @@ public class Application {
         this.beneficiary = beneficiary;
     }
 
-    public Ticket getTicket() {
-        return ticket;
-    }
-
-    public void setTicket(Ticket ticket) {
-        this.ticket = ticket;
-    }
-
-    public Integer getRegisterNumber() {
-        return registerNumber;
-    }
-
-    public void setRegisterNumber(Integer registerNumber) {
-        this.registerNumber = registerNumber;
-    }
-
     public LocalDate getReceivedDate() {
         return receivedDate;
     }
 
     public void setReceivedDate(LocalDate receivedDate) {
         this.receivedDate = receivedDate;
-    }
-
-    public Integer getCalendarYear() {
-        return calendarYear;
-    }
-
-    public void setCalendarYear(Integer calendarYear) {
-        this.calendarYear = calendarYear;
-    }
-
-    public Integer getHalfYear() {
-        return halfYear;
-    }
-
-    public void setHalfYear(Integer halfYear) {
-        this.halfYear = halfYear;
-    }
-
-    public Decision getDecision() {
-        return decision;
-    }
-
-    public void setDecision(Decision decision) {
-        this.decision = decision;
-    }
-
-    public WorkflowStatus getWorkflowStatus() {
-        return workflowStatus;
-    }
-
-    public void setWorkflowStatus(WorkflowStatus workflowStatus) {
-        this.workflowStatus = workflowStatus;
     }
 }
