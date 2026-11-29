@@ -1,7 +1,10 @@
 package pl.aleksandrow.migawka.dto;
 
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+
+import java.util.List;
 
 public class ApplicationRequest {
     @NotNull(message = "ID wnioskodawcy jest wymagane")
@@ -12,12 +15,8 @@ public class ApplicationRequest {
     @Positive(message = "ID beneficjenta musi być dodatnie")
     private Integer beneficiaryId;
 
-    @NotNull(message = "ID biletu jest wymagane")
-    @Positive(message = "ID biletu musi być dodatnie")
-    private Integer ticketId;
-
-    @Positive(message = "Numer porządkowy musi być dodatni")
-    private Integer registerNumber;
+    @NotEmpty(message = "Wniosek musi zawierać przynajmniej jeden bilet")
+    private List<@NotNull Integer> ticketIds;
 
 
     public ApplicationRequest() {
@@ -39,19 +38,11 @@ public class ApplicationRequest {
         this.beneficiaryId = beneficiaryId;
     }
 
-    public Integer getTicketId() {
-        return ticketId;
+    public List<Integer> getTicketIds() {
+        return ticketIds;
     }
 
-    public void setTicketId(Integer ticketId) {
-        this.ticketId = ticketId;
-    }
-
-    public Integer getRegisterNumber() {
-        return registerNumber;
-    }
-
-    public void setRegisterNumber(Integer registerNumber) {
-        this.registerNumber = registerNumber;
+    public void setTicketIds(List<Integer> ticketIds) {
+        this.ticketIds = ticketIds;
     }
 }

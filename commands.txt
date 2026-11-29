@@ -7,3 +7,5 @@
 -----Test backendu
 cd .\backend\
 .\mvnw.cmd test
+
+.\mvnw.cmd compile
