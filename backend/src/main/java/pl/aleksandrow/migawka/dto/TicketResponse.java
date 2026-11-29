@@ -9,6 +9,7 @@ public class TicketResponse {
     private String lineName;
     private Integer durationDays;
 
+
     public TicketResponse(Integer ticketId, String name, Integer operatorId, String operatorName, String zone, String lineName, Integer durationDays) {
         this.ticketId = ticketId;
         this.name = name;

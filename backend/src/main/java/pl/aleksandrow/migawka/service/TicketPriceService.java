@@ -15,6 +15,7 @@ public class TicketPriceService {
     private final TicketPriceRepository ticketPriceRepository;
     private final TicketRepository ticketRepository;
 
+
     public TicketPriceService(TicketPriceRepository ticketPriceRepository, TicketRepository ticketRepository) {
         this.ticketPriceRepository = ticketPriceRepository;
         this.ticketRepository = ticketRepository;

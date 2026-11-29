@@ -15,6 +15,7 @@ import java.util.List;
 public class TicketPriceController {
     private final TicketPriceService ticketPriceService;
 
+
     public TicketPriceController(TicketPriceService ticketPriceService) {
         this.ticketPriceService = ticketPriceService;
     }

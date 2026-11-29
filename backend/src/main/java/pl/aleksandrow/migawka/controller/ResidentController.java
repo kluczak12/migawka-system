@@ -15,6 +15,7 @@ import java.util.stream.Collectors;
 public class ResidentController {
     private final ResidentService residentService;
 
+
     public ResidentController(ResidentService residentService) {
         this.residentService = residentService;
     }

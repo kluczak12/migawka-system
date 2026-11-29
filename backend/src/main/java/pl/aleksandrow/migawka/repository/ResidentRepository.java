@@ -8,5 +8,6 @@ import java.util.List;
 public interface ResidentRepository extends JpaRepository<Resident, Integer> {
     List<Resident> findAllByArchivedFalse();
 
+
     boolean existsByPesel(String pesel);
 }

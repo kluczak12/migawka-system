@@ -1,0 +1,53 @@
+### Stwórz nowy wniosek
+POST http://localhost:8080/api/applications
+Content-Type: application/json
+
+{
+  "applicantId": 5,
+  "beneficiaryId": 7,
+  "ticketId": 1,
+  "registerNumber": 15
+}
+
+
+### Pobierz wszystkie wnioski
+GET http://localhost:8080/api/applications
+
+
+### Pobierz wniosek po ID
+GET http://localhost:8080/api/applications/1
+
+
+### Spróbuj stworzyć wniosek z nieistniejącym wnioskodawcą (oczekiwany 404)
+POST http://localhost:8080/api/applications
+Content-Type: application/json
+
+{
+  "applicantId": 99999,
+  "beneficiaryId": 2,
+  "ticketId": 1,
+  "registerNumber": 16
+}
+
+
+### Spróbuj stworzyć wniosek z nieistniejącym biletem (oczekiwany 404)
+POST http://localhost:8080/api/applications
+Content-Type: application/json
+
+{
+  "applicantId": 1,
+  "beneficiaryId": 2,
+  "ticketId": 99999,
+  "registerNumber": 17
+}
+
+
+### Spróbuj stworzyć wniosek z brakującym numerem porządkowym (oczekiwany 400)
+POST http://localhost:8080/api/applications
+Content-Type: application/json
+
+{
+  "applicantId": 1,
+  "beneficiaryId": 2,
+  "ticketId": 1
+}

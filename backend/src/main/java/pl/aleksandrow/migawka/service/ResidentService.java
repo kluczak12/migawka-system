@@ -12,6 +12,7 @@ import java.util.List;
 public class ResidentService {
     private final ResidentRepository residentRepository;
 
+
     public ResidentService(ResidentRepository residentRepository) {
         this.residentRepository = residentRepository;
     }

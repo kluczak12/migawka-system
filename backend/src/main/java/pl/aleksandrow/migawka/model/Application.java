@@ -38,26 +38,26 @@ public class Application {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
-    private Decision decision = Decision.PENDING;
+    private Decision decision;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "workflow_status", nullable = false)
-    private WorkflowStatus workflowStatus = WorkflowStatus.SUBMITTED;
+    private WorkflowStatus workflowStatus;
 
 
     public Application() {
     }
 
-    public Application(Resident applicant, Resident beneficiary, Ticket ticket, Integer registerNumber, LocalDate receivedDate, Integer calendarYear, Integer halfYear, Decision decision, WorkflowStatus workflowStatus) {
+    public Application(Resident applicant, Resident beneficiary, Ticket ticket, Integer registerNumber, LocalDate receivedDate) {
         this.applicant = applicant;
         this.beneficiary = beneficiary;
         this.ticket = ticket;
         this.registerNumber = registerNumber;
         this.receivedDate = receivedDate;
-        this.calendarYear = calendarYear;
-        this.halfYear = halfYear;
-        this.decision = decision;
-        this.workflowStatus = workflowStatus;
+        this.calendarYear = receivedDate.getYear();
+        this.halfYear = receivedDate.getMonthValue() <= 6 ? 1 : 2;
+        this.decision = Decision.PENDING;
+        this.workflowStatus = WorkflowStatus.SUBMITTED;
     }
 
     public Integer getApplicationId() {

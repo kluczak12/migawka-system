@@ -8,6 +8,7 @@ public class TransportOperatorRequest {
     @Size(max = 100, message = "Nazwa może mieć maksymalnie 100 znaków")
     private String name;
 
+
     public TransportOperatorRequest() {
     }
 

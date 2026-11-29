@@ -11,6 +11,7 @@ public class TicketPriceResponse {
     private LocalDate validFrom;
     private LocalDate validUntil;
 
+
     public TicketPriceResponse(Integer ticketPriceId, Integer ticketId, String ticketName, BigDecimal price, LocalDate validFrom, LocalDate validUntil) {
         this.ticketPriceId = ticketPriceId;
         this.ticketId = ticketId;

@@ -7,6 +7,7 @@ public class ResidentResponse {
     private String pesel;
     private boolean archived;
 
+
     public ResidentResponse(Integer residentId, String firstName, String lastName, String pesel, boolean archived) {
         this.residentId = residentId;
         this.firstName = firstName;

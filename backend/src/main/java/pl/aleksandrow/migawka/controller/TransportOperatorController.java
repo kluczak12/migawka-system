@@ -15,6 +15,7 @@ import java.util.List;
 public class TransportOperatorController {
     private final TransportOperatorService operatorService;
 
+
     public TransportOperatorController(TransportOperatorService operatorService) {
         this.operatorService = operatorService;
     }
