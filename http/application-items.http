@@ -1,0 +1,82 @@
+### Pobierz wszystkie pozycje wniosku o ID 1
+GET http://localhost:8080/api/applications/1/items
+
+
+### Pobierz pozycję wniosku o ID 1
+GET http://localhost:8080/api/application-items/1
+
+
+### Zatwierdź pozycję wniosku o ID 1
+PATCH http://localhost:8080/api/application-items/1/decision
+Content-Type: application/json
+
+{
+  "decision": "APPROVED"
+}
+
+
+### Odrzuć pozycję wniosku o ID 2
+PATCH http://localhost:8080/api/application-items/2/decision
+Content-Type: application/json
+
+{
+  "decision": "REJECTED"
+}
+
+
+### Rozpocznij realizację pozycji o ID 1
+PATCH http://localhost:8080/api/application-items/1/workflow-status
+Content-Type: application/json
+
+{
+  "workflowStatus": "PROCESSING"
+}
+
+
+### Oznacz pozycję o ID 1 jako gotową do odbioru
+PATCH http://localhost:8080/api/application-items/1/workflow-status
+Content-Type: application/json
+
+{
+  "workflowStatus": "READY_FOR_PICKUP"
+}
+
+
+### Oznacz pozycję o ID 1 jako odebraną
+PATCH http://localhost:8080/api/application-items/1/workflow-status
+Content-Type: application/json
+
+{
+  "workflowStatus": "COLLECTED"
+}
+
+
+### Spróbuj ustawić status COLLECTED bez wcześniejszych etapów (409)
+PATCH http://localhost:8080/api/application-items/3/workflow-status
+Content-Type: application/json
+
+{
+  "workflowStatus": "COLLECTED"
+}
+
+
+### Spróbuj zmienić status pozycji odrzuconej (409)
+PATCH http://localhost:8080/api/application-items/2/workflow-status
+Content-Type: application/json
+
+{
+  "workflowStatus": "PROCESSING"
+}
+
+
+### Spróbuj ustawić decyzję PENDING (409)
+PATCH http://localhost:8080/api/application-items/1/decision
+Content-Type: application/json
+
+{
+  "decision": "PENDING"
+}
+
+
+### Spróbuj pobrać nieistniejącą pozycję (404)
+GET http://localhost:8080/api/application-items/99999
