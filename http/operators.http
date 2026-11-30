@@ -12,7 +12,7 @@ POST http://localhost:8080/api/operators
 Content-Type: application/json
 
 {
-"name": "Łódzka Kolej Aglomeracyjna"
+"name": "FKF"
 }
 
 
@@ -24,7 +24,7 @@ GET http://localhost:8080/api/operators
 GET http://localhost:8080/api/operators/1
 
 
-### Stwórz błędnego przewoźnika
+### Spróbuj stworzyć błędnego przewoźnika (400)
 POST http://localhost:8080/api/operators
 Content-Type: application/json
 

@@ -8,18 +8,18 @@ POST http://localhost:8080/api/residents
 Content-Type: application/json
 
 {
-  "firstName": "Janina",
+  "firstName": "Joanna",
   "lastName": "Kowalski",
-  "pesel": "12345678904"
+  "pesel": "12345678909"
 }
 
 
 ### Pobierz mieszkańca
-GET http://localhost:8080/api/residents/4
+GET http://localhost:8080/api/residents/1
 Accept: application/json
 
 
-### Stwórz błędnego mieszkańca
+### Stwórz błędnego mieszkańca (400)
 POST http://localhost:8080/api/residents
 Content-Type: application/json
 
@@ -30,19 +30,14 @@ Content-Type: application/json
 }
 
 
-### Pobierz nieistniejącego mieszkańca
+### Spróbuj pobrać nieistniejącego mieszkańca (404)
 GET http://localhost:8080/api/residents/99999
 
 
 ### Zarchiwizuj mieszkańca
-DELETE http://localhost:8080/api/residents/4
+DELETE http://localhost:8080/api/residents/2
 
 
-### Pobierz listę aktywnych mieszkańców
-GET http://localhost:8080/api/residents
-Accept: application/json
-
-
-### Spróbuj pobrać zarchiwizowanego mieszkańca
-GET http://localhost:8080/api/residents/1
+### Pobierz zarchiwizowanego mieszkańca
+GET http://localhost:8080/api/residents/2
 Accept: application/json

@@ -1,12 +1,22 @@
-### Stwórz nowy wniosek
+### Stwórz nowy wniosek z jednym biletem
 POST http://localhost:8080/api/applications
 Content-Type: application/json
 
 {
-  "applicantId": 5,
-  "beneficiaryId": 7,
-  "ticketId": 1,
-  "registerNumber": 15
+  "applicantId": 1,
+  "beneficiaryId": 3,
+  "ticketIds": [1]
+}
+
+
+### Stwórz nowy wniosek z kilkoma biletami
+POST http://localhost:8080/api/applications
+Content-Type: application/json
+
+{
+  "applicantId": 1,
+  "beneficiaryId": 1,
+  "ticketIds": [1, 2]
 }
 
 
@@ -18,36 +28,77 @@ GET http://localhost:8080/api/applications
 GET http://localhost:8080/api/applications/1
 
 
-### Spróbuj stworzyć wniosek z nieistniejącym wnioskodawcą (oczekiwany 404)
+### Spróbuj stworzyć wniosek z nieistniejącym wnioskodawcą (404)
 POST http://localhost:8080/api/applications
 Content-Type: application/json
 
 {
   "applicantId": 99999,
   "beneficiaryId": 2,
-  "ticketId": 1,
-  "registerNumber": 16
+  "ticketIds": [1]
 }
 
 
-### Spróbuj stworzyć wniosek z nieistniejącym biletem (oczekiwany 404)
+### Spróbuj stworzyć wniosek z nieistniejącym beneficjentem (404)
+POST http://localhost:8080/api/applications
+Content-Type: application/json
+
+{
+  "applicantId": 1,
+  "beneficiaryId": 99999,
+  "ticketIds": [1]
+}
+
+
+### Spróbuj stworzyć wniosek z nieistniejącym biletem (404)
+POST http://localhost:8080/api/applications
+Content-Type: application/json
+
+{
+  "applicantId": 1,
+  "beneficiaryId": 3,
+  "ticketIds": [99999]
+}
+
+
+### Spróbuj stworzyć wniosek z powtórzonym biletem (409)
 POST http://localhost:8080/api/applications
 Content-Type: application/json
 
 {
   "applicantId": 1,
   "beneficiaryId": 2,
-  "ticketId": 99999,
-  "registerNumber": 17
+  "ticketIds": [1, 2, 1]
 }
 
 
-### Spróbuj stworzyć wniosek z brakującym numerem porządkowym (oczekiwany 400)
+### Spróbuj stworzyć wniosek bez biletów (400)
 POST http://localhost:8080/api/applications
 Content-Type: application/json
 
 {
   "applicantId": 1,
   "beneficiaryId": 2,
-  "ticketId": 1
+  "ticketIds": []
+}
+
+
+### Spróbuj stworzyć wniosek bez listy biletów (400)
+POST http://localhost:8080/api/applications
+Content-Type: application/json
+
+{
+  "applicantId": 1,
+  "beneficiaryId": 2
+}
+
+
+### Spróbuj stworzyć wniosek z pustą listą zamiast identyfikatora (400)
+POST http://localhost:8080/api/applications
+Content-Type: application/json
+
+{
+  "applicantId": 1,
+  "beneficiaryId": 2,
+  "ticketIds": [1, null]
 }

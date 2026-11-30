@@ -3,11 +3,11 @@ POST http://localhost:8080/api/tickets
 Content-Type: application/json
 
 {
-  "name": "Bilet miesięczny",
-  "operatorId": 1,
-  "zone": "Strefa 1",
-  "lineName": "Linia 3",
-  "durationDays": 30
+  "name": "Okresowy ulgowy bilet imienny na linię A1",
+  "operatorId": 2,
+  "zone": null,
+  "lineName": "A1",
+  "durationDays": 90
 }
 
 
@@ -19,7 +19,7 @@ GET http://localhost:8080/api/tickets
 GET http://localhost:8080/api/tickets/1
 
 
-### Test nieistniejącego przewoźnika
+### Spróbuj stworzyć bilet z nieistniejącym przewoźnikiem (400)
 POST http://localhost:8080/api/tickets
 Content-Type: application/json
 
@@ -32,7 +32,7 @@ Content-Type: application/json
 }
 
 
-### Stwórz błędny bilet
+### Spróbuj stworzyć błędny bilet (400)
 POST http://localhost:8080/api/tickets
 Content-Type: application/json
 

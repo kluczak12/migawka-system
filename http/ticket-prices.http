@@ -22,7 +22,7 @@ Content-Type: application/json
 }
 
 
-### Spróbuj stworzyć cenę z nakładającym się okresem
+### Spróbuj stworzyć cenę z nakładającym się okresem (409)
 POST http://localhost:8080/api/ticket-prices
 Content-Type: application/json
 
