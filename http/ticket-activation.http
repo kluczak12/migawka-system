@@ -1,0 +1,49 @@
+### Dodaj aktywację do pozycji wniosku
+POST http://localhost:8080/api/application-items/6/activation
+Content-Type: application/json
+
+{
+  "ticketPriceId": 2,
+  "transportCardId": 123456,
+  "validFrom": "2026-12-01",
+  "validUntil": "2027-02-28"
+}
+
+
+### Pobierz aktywację
+GET http://localhost:8080/api/application-items/6/activation
+
+
+### Zmień dane aktywacji
+PUT http://localhost:8080/api/application-items/6/activation
+Content-Type: application/json
+
+{
+  "ticketPriceId": 2,
+  "transportCardId": 123456,
+  "validFrom": "2027-01-01",
+  "validUntil": "2027-03-31"
+}
+
+
+### Spróbuj utworzyć drugą aktywację dla tej samej pozycji (409)
+POST http://localhost:8080/api/application-items/6/activation
+Content-Type: application/json
+
+{
+  "ticketPriceId": 2,
+  "transportCardId": 123456,
+  "validFrom": "2026-12-01",
+  "validUntil": "2027-02-28"
+}
+
+
+### Spróbuj stworzyć aktywację z niepoprawnym okresem ważności (400)
+POST http://localhost:8080/api/application-items/7/activation
+Content-Type: application/json
+
+{
+  "ticketPriceId": 2,
+  "validFrom": "2027-03-01",
+  "validUntil": "2027-02-01"
+}
