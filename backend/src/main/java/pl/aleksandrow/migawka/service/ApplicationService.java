@@ -56,7 +56,8 @@ public class ApplicationService {
         Application application = new Application(
                 applicant,
                 beneficiary,
-                LocalDate.now()
+                LocalDate.now(),
+                request.getNotes()
         );
 
         for (Integer ticketId : request.getTicketIds()) {
@@ -99,7 +100,8 @@ public class ApplicationService {
                 application.getBeneficiary().getResidentId(),
                 application.getBeneficiary().getFirstName() + " " + application.getBeneficiary().getLastName(),
                 application.getReceivedDate(),
-                itemResponses
+                itemResponses,
+                application.getNotes()
         );
     }
 }

@@ -14,12 +14,13 @@ public class ApplicationResponse {
     private String beneficiaryName;
     private LocalDate receivedDate;
     private List<ApplicationItemResponse> items;
+    private String notes;
 
 
     public ApplicationResponse() {
     }
 
-    public ApplicationResponse(Integer applicationId, Integer applicantId, String applicantName, Integer beneficiaryId, String beneficiaryName, LocalDate receivedDate, List<ApplicationItemResponse> items) {
+    public ApplicationResponse(Integer applicationId, Integer applicantId, String applicantName, Integer beneficiaryId, String beneficiaryName, LocalDate receivedDate, List<ApplicationItemResponse> items, String notes) {
         this.applicationId = applicationId;
         this.applicantId = applicantId;
         this.applicantName = applicantName;
@@ -27,6 +28,7 @@ public class ApplicationResponse {
         this.beneficiaryName = beneficiaryName;
         this.receivedDate = receivedDate;
         this.items = items;
+        this.notes = notes;
     }
 
     public Integer getApplicationId() {
@@ -83,5 +85,13 @@ public class ApplicationResponse {
 
     public void setItems(List<ApplicationItemResponse> items) {
         this.items = items;
+    }
+
+    public String getNotes() {
+        return notes;
+    }
+
+    public void setNotes(String notes) {
+        this.notes = notes;
     }
 }

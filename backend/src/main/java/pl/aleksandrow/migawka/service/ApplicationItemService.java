@@ -62,9 +62,7 @@ public class ApplicationItemService {
                 activation.setValidUntil(null);
             }
         } else if (newDecision == Decision.APPROVED) {
-            if (item.getDecision() == Decision.REJECTED) {
-                item.setWorkflowStatus(WorkflowStatus.READY_FOR_PICKUP);
-            }
+            item.setWorkflowStatus(WorkflowStatus.READY_FOR_PICKUP);
             item.setDecision(Decision.APPROVED);
         }
 
@@ -85,9 +83,9 @@ public class ApplicationItemService {
             return toResponse(item);
         }
 
-//        TODO: poddać ponownej analizie zmiany statusów
         boolean validTransition = (currentStatus == WorkflowStatus.SUBMITTED && newStatus == WorkflowStatus.PROCESSING)
                 || (currentStatus == WorkflowStatus.PROCESSING && newStatus == WorkflowStatus.READY_FOR_PICKUP)
+                || (currentStatus == WorkflowStatus.SUBMITTED && newStatus == WorkflowStatus.READY_FOR_PICKUP)
                 || (currentStatus == WorkflowStatus.READY_FOR_PICKUP && newStatus == WorkflowStatus.COLLECTED);
         if (!validTransition) {
             throw new ResourceConflictException("Niedozwolona zmiana statusu z " + currentStatus + " na " + newStatus);

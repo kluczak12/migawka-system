@@ -32,14 +32,18 @@ public class Application {
     @OneToMany(mappedBy = "application", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ApplicationItem> items = new ArrayList<>();
 
+    @Column(columnDefinition = "TEXT")
+    private String notes;
+
 
     public Application() {
     }
 
-    public Application(Resident applicant, Resident beneficiary, LocalDate receivedDate) {
+    public Application(Resident applicant, Resident beneficiary, LocalDate receivedDate, String notes) {
         this.applicant = applicant;
         this.beneficiary = beneficiary;
         this.receivedDate = receivedDate;
+        this.notes = notes;
     }
 
     public void addItem(ApplicationItem item) {
@@ -90,5 +94,13 @@ public class Application {
 
     public void setReceivedDate(LocalDate receivedDate) {
         this.receivedDate = receivedDate;
+    }
+
+    public String getNotes() {
+        return notes;
+    }
+
+    public void setNotes(String notes) {
+        this.notes = notes;
     }
 }

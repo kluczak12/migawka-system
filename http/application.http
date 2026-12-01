@@ -9,6 +9,18 @@ Content-Type: application/json
 }
 
 
+### Stwórz nowy wniosek z biletem z uwagą
+POST http://localhost:8080/api/applications
+Content-Type: application/json
+
+{
+  "applicantId": 1,
+  "beneficiaryId": 3,
+  "ticketIds": [1],
+  "notes": "Nie odbiera"
+}
+
+
 ### Stwórz nowy wniosek z kilkoma biletami
 POST http://localhost:8080/api/applications
 Content-Type: application/json

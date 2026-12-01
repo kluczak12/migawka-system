@@ -18,6 +18,8 @@ public class ApplicationRequest {
     @NotEmpty(message = "Wniosek musi zawierać przynajmniej jeden bilet")
     private List<@NotNull Integer> ticketIds;
 
+    private String notes;
+
 
     public ApplicationRequest() {
     }
@@ -44,5 +46,13 @@ public class ApplicationRequest {
 
     public void setTicketIds(List<Integer> ticketIds) {
         this.ticketIds = ticketIds;
+    }
+
+    public String getNotes() {
+        return notes;
+    }
+
+    public void setNotes(String notes) {
+        this.notes = notes;
     }
 }
