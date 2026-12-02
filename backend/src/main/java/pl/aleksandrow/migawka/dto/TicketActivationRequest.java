@@ -12,10 +12,6 @@ public class TicketActivationRequest {
     private Integer ticketPriceId;
 
     private Integer transportCardId;
-
-//    @NotNull(message = "Data aktywacji jest wymagana")
-//    private LocalDate activationDate;
-
     private LocalDate validFrom;
     private LocalDate validUntil;
 

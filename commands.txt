@@ -9,3 +9,6 @@ cd .\backend\
 .\mvnw.cmd test
 
 .\mvnw.cmd compile
+
+-----Raport z Jacoco w backend/target/site/jacoco/index.html
+.\mvnw.cmd clean verify

@@ -73,20 +73,25 @@ public class ApplicationItemService {
     @Transactional
     public ApplicationItemResponse updateWorkflowStatus(Integer itemId, WorkflowStatus newStatus) {
         ApplicationItem item = findItem(itemId);
-
-        if (item.getDecision() != Decision.APPROVED) {
-            throw new ResourceConflictException("Można zmienić status tylko zatwierdzonej pozycji");
-        }
-
         WorkflowStatus currentStatus = item.getWorkflowStatus();
+        Decision currentDecision = item.getDecision();
         if (currentStatus == newStatus) {
             return toResponse(item);
         }
 
-        boolean validTransition = (currentStatus == WorkflowStatus.SUBMITTED && newStatus == WorkflowStatus.PROCESSING)
-                || (currentStatus == WorkflowStatus.PROCESSING && newStatus == WorkflowStatus.READY_FOR_PICKUP)
-                || (currentStatus == WorkflowStatus.SUBMITTED && newStatus == WorkflowStatus.READY_FOR_PICKUP)
-                || (currentStatus == WorkflowStatus.READY_FOR_PICKUP && newStatus == WorkflowStatus.COLLECTED);
+        boolean validTransition = false;
+        if (currentStatus == WorkflowStatus.SUBMITTED && newStatus == WorkflowStatus.PROCESSING
+                && currentDecision == Decision.PENDING) {
+            validTransition = true;
+        }
+
+        if (currentDecision == Decision.APPROVED) {
+            validTransition = (currentStatus == WorkflowStatus.SUBMITTED && newStatus == WorkflowStatus.PROCESSING)
+                    || (currentStatus == WorkflowStatus.PROCESSING && newStatus == WorkflowStatus.READY_FOR_PICKUP)
+                    || (currentStatus == WorkflowStatus.SUBMITTED && newStatus == WorkflowStatus.READY_FOR_PICKUP)
+                    || (currentStatus == WorkflowStatus.READY_FOR_PICKUP && newStatus == WorkflowStatus.COLLECTED);
+        }
+
         if (!validTransition) {
             throw new ResourceConflictException("Niedozwolona zmiana statusu z " + currentStatus + " na " + newStatus);
         }

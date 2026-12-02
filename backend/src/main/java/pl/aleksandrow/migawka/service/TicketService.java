@@ -26,7 +26,7 @@ public class TicketService {
 
     public Ticket getTicketById(Integer id) {
         return ticketRepository.findById(id) .orElseThrow(() ->
-                new ResourceNotFoundException("Nie znaleziono biletu o ID: + id"));
+                new ResourceNotFoundException("Nie znaleziono biletu o ID: " + id));
     }
 
     public Ticket createTicket(Ticket ticket, Integer operatorId) {

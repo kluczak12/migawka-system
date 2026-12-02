@@ -24,8 +24,8 @@ Content-Type: application/json
 }
 
 
-### Rozpocznij realizację pozycji o ID 1
-PATCH http://localhost:8080/api/application-items/1/workflow-status
+### Rozpocznij realizację pozycji o ID 3
+PATCH http://localhost:8080/api/application-items/3/workflow-status
 Content-Type: application/json
 
 {
